@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадебное Приглашение — Арт-Деко</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+
+        :root {
+            /* Сложный градиент: глубокий изумруд с переходом в полуночный синий */
+            --bg-gradient: linear-gradient(135deg, #0a2f1d 0%, #071e22 50%, #020b14 100%);
+            --card-bg: rgba(10, 25, 22, 0.85);
+            --text-main: #f3e5ab; /* Мягкое золото */
+            --text-muted: #a3b899;
+            --accent: #ffd700; /* Яркое золото */
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Didact Gothic', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow: hidden; position: relative;
+        }
+
+        /* Геометрический фон Арт-Деко (линии и блики) */
+        #bg-particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+            /* Создаем легкую сетку из ромбов прямо на фоне */
+            background-image: linear-gradient(30deg, rgba(255,215,0,0.03) 12%, transparent 12.5%, transparent 87%, rgba(255,215,0,0.03) 87.5%, rgba(255,215,0,0.03)),
+                              linear-gradient(150deg, rgba(255,215,0,0.03) 12%, transparent 12.5%, transparent 87%, rgba(255,215,0,0.03) 87.5%, rgba(255,215,0,0.03));
+            background-size: 60px 105px;
+        }
+
+        /* Золотые ромбические блики */
+        .deco-glare {
+            position: absolute; width: 4px; height: 4px;
+            background: var(--accent); transform: rotate(45deg);
+            box-shadow: 0 0 12px var(--accent); opacity: 0;
+            animation: crystalGlow 8s infinite linear;
+        }
+
+        @keyframes crystalGlow {
+            0% { transform: translateY(100vh) rotate(45deg) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; box-shadow: 0 0 20px var(--accent); }
+            100% { transform: translateY(-10vh) rotate(405deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Экранная разметка (сжатая под маленькие дисплеи) */
+        .screen {
+            width: 100%; max-width: 380px; height: auto;
+            padding: 15px; box-sizing: border-box;
+            display: flex; flex-direction: column; justify-content: center;
+            position: relative; z-index: 2; transition: all 0.5s ease-in-out;
+        }
+        .hidden { display: none !important; }
+        .fade-out { opacity: 0; transform: scale(1.1); filter: blur(10px); }
+        .fade-in { animation: geoReveal 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+
+        @keyframes geoReveal {
+            from { opacity: 0; transform: scale(0.9) rotate(-1deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        /* Строгая геометрическая кнопка */
+        .main-btn {
+            background: transparent; border: 2px solid var(--text-main);
+            color: var(--text-main); padding: 12px 30px; font-size: 0.9rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; transition: all 0.3s; position: relative;
+        }
+        .main-btn:hover {
+            background: var(--text-main); color: #071e22;
+            box-shadow: 0 0 20px rgba(243, 229, 171, 0.4);
+        }
+
+        /* Ультра-адаптивная карточка */
+        .card-container {
+            background: var(--card-bg); padding: 25px 20px;
+            border-radius: 4px; text-align: center; width: 100%; box-sizing: border-box;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(243, 229, 171, 0.3);
+            position: relative;
+        }
+        /* Золотые уголки в стиле Арт-Деко */
+        .card-container::before {
+            content: ''; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid rgba(243, 229, 171, 0.15); pointer-events: none;
+        }
+
+        .names { font-family: 'Playfair Display', serif; font-size: 2.3rem; font-weight: 600; color: #fff; margin: 5px 0; }
+
+        /* Компактный таймер */
+        .countdown { display: flex; justify-content: center; gap: 8px; margin: 15px 0; }
+        .time-block {
+            background: rgba(0, 0, 0, 0.4); width: 55px; padding: 6px 0;
+            border: 1px solid rgba(243, 229, 171, 0.2);
+        }
+        .time-block span { font-size: 1.2rem; font-weight: bold; color: var(--accent); display: block; }
+        .time-block label { font-size: 0.5rem; color: var(--text-muted); letter-spacing: 1px; display: block; }
+        .time-separator { align-self: center; font-size: 1rem; color: rgba(243, 229, 171, 0.5); }
+
+        /* Инфо-сетка (миниатюрная) */
+        .info-box { background: rgba(255, 255, 255, 0.03); padding: 10px; border: 1px solid rgba(243, 229, 171, 0.1); }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        h3 { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 2px; margin: 0 0 3px 0; text-transform: uppercase; }
+        p { margin: 0; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Изумрудный фон с золотой геометрической сеткой -->
+    <div id="bg-particles"></div>
+
+    <!-- ЭКРАН 1: ВХОД -->
+    <div id="envelope-screen" class="screen" style="text-align: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 10px; color: var(--accent);">🔶</div>
+        <p style="letter-spacing: 4px; color: var(--text-muted); font-size: 0.75rem; margin-bottom: 5px;">ПРИГЛАШЕНИЕ ДЛЯ</p>
+        <h1 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-style: italic; margin-top: 0; color: #fff; margin-bottom: 35px;">Дорогого Гостя</h1>
+        <button id="open-btn" class="main-btn">Открыть</button>
+    </div>
+
+    <!-- ЭКРАН 2: ИНФОРМАЦИЯ (Всё зажато по высоте) -->
+    <div id="info-screen" class="screen hidden">
+        <div class="card-container">
+            <p style="font-size: 0.65rem; letter-spacing: 4px; color: var(--text-muted); margin-top: 0; text-transform: uppercase;">Свадебное торжество</p>
+            <p style="margin: 3px 0; font-size: 0.9rem; font-style: italic;">Дорогой Гость,</p>
+            <h2 class="names">Влад & Диана</h2>
+            <p style="font-size: 0.85rem; line-height: 1.4; color: #e0eedb; padding: 0 5px; font-weight: 300;">Приглашаем вас разделить великую радость начала нашего совместного пути</p>
+            
+            <div style="color: var(--accent); margin: 10px 0; letter-spacing: 5px; font-size: 0.8rem;">◆ ◆ ◆</div>
+
+            <!-- Таймер -->
+            <section>
+                <div class="countdown">
+                    <div class="time-block"><span id="days">00</span><label>ДН</label></div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block"><span id="hours">00</span><label>ЧС</label></div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block"><span id="minutes">00</span><label>МН</label></div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block"><span id="seconds">00</span><label>СК</label></div>
+                </div>
+            </section>
+
+            <!-- Блоки деталей -->
+            <div class="details-grid">
+                <div class="info-box">
+                    <h3>ДАТА</h3>
+                    <p style="font-weight: bold; color: #fff; font-size: 0.95rem;">20 Сентября</p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">2027 года</p>
+                </div>
+                <div class="info-box">
+                    <h3>ВРЕМЯ</h3>
+                    <p style="font-weight: bold;">Никах — 14:00</p>
+                    <p style="font-weight: bold; margin-top: 2px;">Банкет — 18:00</p>
+                </div>
+            </div>
+
+            <!-- Место -->
+            <section class="info-box">
+                <h3>МЕСТО ТОРЖЕСТВА</h3>
+                <p style="font-weight: bold; color: #fff; font-size: 0.95rem; margin-bottom: 2px;">Зал «Жемчужина»</p>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">ул. Навои 12, Ташкент</p>
+            </section>
+
+            <p style="margin-top: 20px; font-size: 0.8rem; letter-spacing: 1px; color: var(--accent); font-style: italic;">Ждем вас! ✨</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Логика перехода экранов
+            document.getElementById("open-btn").addEventListener("click", () => {
+                const env = document.getElementById("envelope-screen");
+                const info = document.getElementById("info-screen");
+                env.classList.add("fade-out");
+                setTimeout(() => {
+                    env.classList.add("hidden");
+                    info.classList.remove("hidden");
+                    info.classList.add("fade-in");
+                }, 500);
+            });
+
+            // Точный таймер
+            const targetDate = new Date("September 20, 2027 14:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+                if (diff < 0) return;
+                document.getElementById("days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById("hours").textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById("minutes").textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById("seconds").textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+            }, 1000);
+
+            // Генератор геометрических бликов Арт-Деко
+            const container = document.getElementById("bg-particles");
+            function createGlare() {
+                const glare = document.createElement("div");
+                glare.classList.add("deco-glare");
+                glare.style.left = Math.random() * 100 + "vw";
+                
+                // Рандомный размер от 3 до 7 пикселей
+                const size = Math.random() * 4 + 3;
+                glare.style.width = size + "px";
+                glare.style.height = size + "px";
+                
+                glare.style.animationDuration = Math.random() * (10 - 5) + 5 + "s";
+                container.appendChild(glare);
+                
+                setTimeout(() => { glare.remove(); }, 10000);
+            }
+            setInterval(createGlare, 500);
+        });
+    </script>
+</body>
+</html>
